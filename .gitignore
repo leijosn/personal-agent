@@ -1,0 +1,8 @@
+# 依赖与本地数据
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+data/chat.db
+.DS_Store
