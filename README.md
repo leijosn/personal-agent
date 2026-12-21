@@ -64,6 +64,11 @@ tests/test_tools.py      # 工具层单测，不烧 token
 docs/ARCHITECTURE.md     # 分层理由 + 已知边界
 ```
 
+## 私人知识库
+
+`search_notes` 默认读公开的示例笔记 `data/notes.md`；想放自己的资料就把 `.env` 里的
+`NOTES_PATH` 指向 `data/notes.local.md`（该后缀已在 `.gitignore` 里，纯本地、不会推到远端）。
+
 ## 接口
 
 | 方法 | 路径 | 说明 |

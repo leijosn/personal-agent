@@ -4,10 +4,18 @@ from __future__ import annotations
 
 import ast
 import operator
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-NOTES_PATH = Path(__file__).resolve().parent.parent / "data" / "notes.md"
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
+
+# 默认读公开的示例笔记；设了 NOTES_PATH 就改用私人笔记（可 gitignore，不推到远端）
+_env_notes = (os.getenv("NOTES_PATH") or "").strip()
+NOTES_PATH = (ROOT / _env_notes) if _env_notes else ROOT / "data" / "notes.md"
 
 # ---------------------------------------------------------------- calc
 _OPS = {

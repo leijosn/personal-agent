@@ -5,4 +5,7 @@ venv/
 __pycache__/
 *.pyc
 data/chat.db
+# 私人笔记：本地知识库，不外传（示例 data/notes.md 照常提交）
+data/*.local.md
+data/notes.local.md
 .DS_Store
