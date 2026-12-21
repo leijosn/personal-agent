@@ -19,10 +19,19 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Guard - need a model key
+        run: |
+          if [ -z "${{ secrets.GROQ_API_KEY }}" ] && [ -z "${{ secrets.GEMINI_API_KEY }}" ] && [ -z "${{ secrets.OPENROUTER_API_KEY }}" ]; then
+            echo "::warning::没有配置任何模型 key（GROQ_API_KEY / GEMINI_API_KEY / OPENROUTER_API_KEY），跳过本次运行"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+
       - name: Install deps
+        if: env.SKIP != '1'
         run: pip install -r requirements.txt
 
       - name: Run agent
+        if: env.SKIP != '1'
         env:
           AGENT_PROVIDER: ${{ vars.AGENT_PROVIDER || 'groq' }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -31,6 +40,7 @@ jobs:
         run: python -m scripts.cron_report
 
       - name: Commit report
+        if: env.SKIP != '1'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
